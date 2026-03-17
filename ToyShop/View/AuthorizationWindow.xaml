@@ -1,0 +1,47 @@
+﻿<Window x:Class="ToyShop.View.AuthorizationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ToyShop"
+        xmlns:view="clr-namespace:ToyShop.View"
+        xmlns:vm="clr-namespace:ToyShop.ViewModel"
+        mc:Ignorable="d"
+        Title="{Binding Title}" Height="350" Width="500"
+        Icon="/Resourses/Image/icon.jpg"
+        ResizeMode="CanMinimize"
+        FontFamily="Arial">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Логин" Margin="0,8"/>
+            <TextBox Height="32" Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Пароль" Margin="0,8"/>
+            <PasswordBox x:Name="pswBox"  Height="32" PasswordChanged="pswBox_PasswordChanged"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2">
+            <Button Height="32"
+                    Content="Вход"
+                    Margin="0"
+                    Cursor="Hand"
+                    Background="#DEB887"
+                    Command="{Binding LoginAsyncCommand}"/>
+            <TextBlock Text="или" HorizontalAlignment="Center"/>
+            <Button Height="32"
+                Content="Войти как гость"
+                Margin="0"
+                Cursor="Hand"
+                Background="#DEB887"
+                Command="{Binding LoginAsGuestCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
