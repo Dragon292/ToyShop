@@ -1,0 +1,126 @@
+﻿<UserControl x:Class="ToyShop.View.StoreView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ToyShop.View"
+             xmlns:vm="clr-namespace:ToyShop.ViewModel"
+             d:DataContext="{d:DesignInstance Type=vm:StoreViewModel, IsDesignTimeCreatable=True}"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="conv"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid Visibility="{Binding UserContext.CurrentUser.UiVisability.StoreFilterVisible, Converter={StaticResource conv}}"
+        Margin="0, 0, 0, 16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" 
+                Margin="16,0">
+                <TextBlock Text="Фильтрация"/>
+                <ComboBox/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" 
+                Margin="16,0">
+                <TextBlock Text="Сортировка"/>
+                <ComboBox/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" 
+                Margin="16,0">
+                <TextBlock Text="Поиск"/>
+                <TextBox/>
+            </StackPanel>
+        </Grid>
+        <Grid 
+      Grid.Row="1"
+      Visibility="{Binding UserContext.CurrentUser.UiVisability.StoreButtonsVisible, Converter={StaticResource conv}}"
+      Margin="0, 0, 0, 8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" 
+              Margin="16, 0"
+              Content="Добавить товар"/>
+            <Button Grid.Column="1" 
+              Margin="16, 0"
+              Content="Удалить товар"/>
+            <Button Grid.Column="2" 
+              Margin="16, 0"
+              Content="Редактировать товар"/>
+        </Grid>
+        <ScrollViewer Grid.Row="2" >
+            <ItemsControl ItemsSource="{Binding Tovars}" >
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0, 12" BorderBrush="Black" BorderThickness="1">
+                            <Grid Background="{Binding Background}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="110"/>
+                                </Grid.ColumnDefinitions>
+                                <Border BorderBrush="Black" 
+                      BorderThickness="1" 
+                      Margin="6"
+                      Padding="6">
+                                    <Image Source="{Binding Foto}"
+                         Stretch="UniformToFill"/>
+                                </Border>
+                                <Border Grid.Column="1" 
+                          BorderBrush="Black"
+                          BorderThickness="1"
+                          Margin="6"
+                          Padding="6">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Kategoriya}"
+                                     FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Naimenovanie, StringFormat='{} | {0}'}"
+                                     FontWeight="Bold"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding OpisanieTovar, StringFormat='{}Описание товара: {0}'}"/>
+                                        <TextBlock Text="{Binding Proizvoditel, StringFormat='{}Производитель: {0}'}"/>
+                                        <TextBlock Text="{Binding Postavsik, StringFormat='{}Поставщик: {0}'}"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Цена:"/>
+                                            <TextBlock Text="{Binding Price, StringFormat='{} {0:C} ', ConverterCulture=ru-RU}" 
+                                      TextDecorations="{Binding PriceDecoration}"
+                                      Foreground="{Binding PriceColor}"/>
+                                            <TextBlock Text="{Binding ItogPrice, StringFormat='{}{0:C}', ConverterCulture=ru-RU}" 
+                                      Visibility="{Binding NewPriceVisibility}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding EdIzm, StringFormat='{}Единица измерения: {0}'}"/>
+                                        <TextBlock Text="{Binding KolvoNaSklad, StringFormat='{}Количество на складе: {0}'}"
+                                             Background="{Binding SkladColor}"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2"
+                      BorderBrush="Black"
+                      BorderThickness="1"
+                      Margin="6"
+                      Padding="6">
+                                    <TextBlock Text="{Binding DeistvSkidka, StringFormat='{}Действующая скидка: {0:0.0}%'}"
+                             TextWrapping="Wrap"
+                             TextAlignment="Center"
+                             VerticalAlignment="Center"
+                             />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
