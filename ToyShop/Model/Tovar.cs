@@ -14,9 +14,9 @@ public partial class Tovar
 
     public string EdIzmer { get; set; } = null!;
 
-    public decimal Price { get; set; }
+    public int Price { get; set; }
     [NotMapped]
-    public decimal ItogPrice => Price - Price * DeistvSkidka / 100;
+    public int ItogPrice => Price - Price * DeistvSkidka / 100;
 
     public string Postavsik { get; set; } = null!;
 
@@ -30,7 +30,7 @@ public partial class Tovar
 
     public string? OpisanieTovar { get; set; }
 
-    public string? FotoTov { get; set; } = "/Resources/Images/picture.png";
+    public string? FotoTov { get; set; } = "/Resourses/Images/picture.png";
 
     public virtual EdIzm EdIzmerNavigation { get; set; } = null!;
 

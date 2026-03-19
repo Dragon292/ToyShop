@@ -74,22 +74,22 @@
                       BorderThickness="1" 
                       Margin="6"
                       Padding="6">
-                                    <Image Source="{Binding Foto}"
+                                    <Image Source="{Binding FotoTov}"
                          Stretch="UniformToFill"/>
                                 </Border>
                                 <Border Grid.Column="1" 
-                          BorderBrush="Black"
-                          BorderThickness="1"
-                          Margin="6"
-                          Padding="6">
+                                     BorderBrush="Black"
+                                     BorderThickness="1"
+                                     Margin="6"
+                                     Padding="6">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="{Binding Kategoriya}"
+                                            <TextBlock Text="{Binding KetgorTovar}"
                                      FontWeight="Bold"/>
-                                            <TextBlock Text="{Binding Naimenovanie, StringFormat='{} | {0}'}"
+                                            <TextBlock Text="{Binding NaimenTovar, StringFormat='{} | {0}'}"
                                      FontWeight="Bold"/>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding OpisanieTovar, StringFormat='{}Описание товара: {0}'}"/>
+                                        <TextBlock Text="{Binding OpisanieTovar, StringFormat='{}Описание товара: {0}'}" TextWrapping="Wrap"/>
                                         <TextBlock Text="{Binding Proizvoditel, StringFormat='{}Производитель: {0}'}"/>
                                         <TextBlock Text="{Binding Postavsik, StringFormat='{}Поставщик: {0}'}"/>
                                         <StackPanel Orientation="Horizontal">
@@ -100,7 +100,7 @@
                                             <TextBlock Text="{Binding ItogPrice, StringFormat='{}{0:C}', ConverterCulture=ru-RU}" 
                                       Visibility="{Binding NewPriceVisibility}"/>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding EdIzm, StringFormat='{}Единица измерения: {0}'}"/>
+                                        <TextBlock Text="{Binding EdIzmer, StringFormat='{}Единица измерения: {0}'}"/>
                                         <TextBlock Text="{Binding KolvoNaSklad, StringFormat='{}Количество на складе: {0}'}"
                                              Background="{Binding SkladColor}"/>
                                     </StackPanel>

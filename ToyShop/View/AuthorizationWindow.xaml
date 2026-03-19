@@ -34,7 +34,7 @@
                     Margin="0"
                     Cursor="Hand"
                     Background="#DEB887"
-                    Command="{Binding LoginAsyncCommand}"/>
+                    Command="{Binding LoginCommand}"/>
             <TextBlock Text="или" HorizontalAlignment="Center"/>
             <Button Height="32"
                 Content="Войти как гость"

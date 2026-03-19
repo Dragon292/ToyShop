@@ -21,7 +21,6 @@ namespace ToyShop.View
         public AuthorizationWindow()
         {
             InitializeComponent();
-            DataContext = new AuthViewModel();
         }
 
         private void pswBox_PasswordChanged(object sender, RoutedEventArgs e)

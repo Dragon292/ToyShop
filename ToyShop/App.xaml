@@ -3,8 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:ToyShop"
              xmlns:vm="clr-namespace:ToyShop.ViewModel"
-             xmlns:View="clr-namespace:ToyShop.View"
-             StartupUri="View/AuthorizationWindow.xaml">
+             xmlns:View="clr-namespace:ToyShop.View">
     <Application.Resources>
         <DataTemplate DataType="{x:Type vm:StoreViewModel}">
             <View:StoreView/>

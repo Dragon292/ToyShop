@@ -96,7 +96,7 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Postavsik)
                 .HasMaxLength(55)
                 .IsUnicode(false);
-            entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.Price).HasColumnType("Int");
             entity.Property(e => e.Proizvoditel)
                 .HasMaxLength(55)
                 .IsUnicode(false);

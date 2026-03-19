@@ -25,10 +25,7 @@ namespace ToyShop.ViewModel
 
         public override string Title => "Магазин";
 
-        public StoreViewModel()
-        {
-
-        }
+       
 
         public StoreViewModel(UserContext userContext, AppDbContext db)
         {
@@ -54,6 +51,13 @@ namespace ToyShop.ViewModel
 
             FilterVisibility = userContext.CurrentUser.IsManager || userContext.CurrentUser.IsAdmin;
             BtnVisibility = userContext.CurrentUser.IsAdmin;
+
+
+
+        }
+        public StoreViewModel()
+        {
+
         }
     }
 }

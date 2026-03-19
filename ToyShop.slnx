@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="TestProject1/TestProject1.csproj" Id="b1f2729b-597e-431d-b26d-380c8c69ad4f" />
+  <Project Path="TestProject3/TestProject3.csproj" Id="a6673e31-0ecb-4ab2-951f-6380bb10cb2b" />
+  <Project Path="TestProject4/TestProject4.csproj" Id="61fa3d21-a7d5-4c2b-bd50-58bea2b11ddb" />
   <Project Path="ToyShop/ToyShop.csproj" />
 </Solution>
